@@ -71,5 +71,13 @@ For local dev, the app uses polling (no callbacks). On Vercel, callbacks are use
 ## Deployment (Vercel)
 
 1. Connect repo to Vercel
-2. Add environment variables in the dashboard
-3. Deploy
+2. **Add environment variables** (required for tools to work):
+   - Go to **Project → Settings → Environment Variables**
+   - Add each variable from `.env.local` (or `.env.example`):
+     - `NANOBANANA_API_KEY` – required for Image Generator
+     - `OPENAI_API_KEY` – required for Copy Assistant and Campaign Brief Assistant
+     - Optional: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+   - Apply to **Production**, **Preview**, and **Development**
+3. **Redeploy** after adding variables (Settings → Deployments → ⋮ on latest → Redeploy)
+
+Without these variables, the deployed app will show errors like "OPENAI_API_KEY is not configured" or "Failed to start generation".
