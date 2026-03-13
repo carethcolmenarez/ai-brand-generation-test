@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Krea-style dark theme - design tokens */
+:root {
+  --background: #0a0a0a;
+  --foreground: #f4f4f5;
+  --bg-base: #0a0a0a;
+  --bg-elevated: #141414;
+  --border: #27272a;
+  --accent: #22d3ee;
+  --text-primary: #f4f4f5;
+  --text-muted: #a1a1aa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-bg-base: var(--bg-base);
+  --color-bg-elevated: var(--bg-elevated);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Force dark theme - explicit fallback */
+html,
+body {
+  background-color: #0a0a0a !important;
+  color: #f4f4f5 !important;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Subtle grid background for depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(39, 39, 42, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(39, 39, 42, 0.12) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  z-index: -1;
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "product-photo",
+    "name": "Product Photography",
+    "template": "Professional product photography of {product} in {setting}, {mood} lighting, brand-aligned color palette, high resolution, commercial quality",
+    "variables": ["product", "setting", "mood"]
+  },
+  {
+    "id": "lifestyle-shot",
+    "name": "Lifestyle Shot",
+    "template": "Lifestyle photography featuring {subject} in {environment}, {mood} atmosphere, authentic and aspirational, brand-consistent aesthetic",
+    "variables": ["subject", "environment", "mood"]
+  },
+  {
+    "id": "hero-banner",
+    "name": "Hero Banner",
+    "template": "Hero banner image for {campaign}, {mood} tone, {setting} background, bold and impactful, suitable for web and social",
+    "variables": ["campaign", "mood", "setting"]
+  },
+  {
+    "id": "social-post",
+    "name": "Social Media Post",
+    "template": "Social media ready image for {topic}, {style} aesthetic, engaging and shareable, optimized for {platform}",
+    "variables": ["topic", "style", "platform"]
+  },
+  {
+    "id": "custom",
+    "name": "Custom Prompt",
+    "template": "{custom}",
+    "variables": ["custom"]
+  }
+]
