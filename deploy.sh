@@ -13,14 +13,18 @@ if [ -z "$REPO_URL" ]; then
   echo "  1. Go to https://github.com/new"
   echo "  2. Name it: ai-brand-generation (or your preferred name)"
   echo "  3. Leave it empty (no README, no .gitignore)"
-  echo "  4. Copy the repo URL (e.g. https://github.com/YOUR_USERNAME/ai-brand-generation.git)"
+  echo "  4. Click 'Create repository'"
+  echo "  5. Copy the repo URL, then run:"
   echo ""
-  echo "Then run: ./deploy.sh https://github.com/YOUR_USERNAME/ai-brand-generation.git"
+  echo "     ./deploy.sh https://github.com/YOUR_USERNAME/ai-brand-generation.git"
+  echo ""
+  echo "  Or use SSH: ./deploy.sh git@github.com:YOUR_USERNAME/ai-brand-generation.git"
   exit 0
 fi
 
 echo "Adding remote and pushing to GitHub..."
-git remote add origin "$REPO_URL" 2>/dev/null || git remote set-url origin "$REPO_URL"
+git remote remove origin 2>/dev/null || true
+git remote add origin "$REPO_URL"
 git branch -M main
 git push -u origin main
 echo "✓ Pushed to GitHub!"
